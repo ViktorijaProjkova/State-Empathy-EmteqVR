@@ -80,17 +80,19 @@ Kizhevska, E., Šparemblek, K., & Luštrek, M. (2024). *Protocol of the study fo
 
 https://doi.org/10.1371/journal.pone.0307385
 
-- Use the published protocol as the primary reference for interpreting the experimental design.
-- Verify scene-to-emotion mappings against the protocol and the original dataset documentation.
-- Account for different experimental versions, narrative conditions, actors and actor gender.
-- Do not assume that scene indices correspond to the same emotion across all experimental versions.
-- Do not confuse scene presentation order with the default visualisation order.
-- Define and maintain a single shared scene-mapping implementation in `src/scene_mapping.py`.
-- All notebooks must reuse the same verified mapping.
-- Document any discrepancies between the published protocol and the collected dataset.
-- Never infer missing experimental mappings without supporting evidence.
+Use the published protocol for the experimental design and the project's previous paper, *Participant-Independent Prediction of Self-Reported Valence and Arousal in Virtual Reality Empathy Scenes Using EmteqPRO Sensor Data*, for the confirmed scene labels in this dataset.
 
-For visualisation purposes, use the following consistent display order: Happiness, Sadness, Anger, Anxiety. This order does not represent the actual experimental presentation sequence.
+| Scene index | Emotion |
+|---|---|
+| 1 | Anger |
+| 2 | Sadness |
+| 3 | Happiness |
+| 4 | Anxiousness |
+
+- Import `SCENE_MAPPING` from `src/scene_mapping.py` in every notebook that uses emotion labels.
+- Use Anger, Sadness, Happiness, Anxiousness as the default figure order.
+- Use the corresponding experimental metadata when analysing video versions, narrative conditions, actors or actor gender.
+- Document any discrepancies between the published protocol and the collected dataset.
 
 ### Requirements
 
@@ -280,22 +282,16 @@ Any changes to the shared visualisation configuration must be coordinated across
 
 | Scene | HEX |
 |---|---|
-| Happiness | `#CA9B43` |
-| Sadness | `#527DA8` |
 | Anger | `#B96D64` |
-| Anxiety | `#8C79AA` |
+| Sadness | `#527DA8` |
+| Happiness | `#CA9B43` |
+| Anxiousness | `#8C79AA` |
 
 Default visualisation order:
 
-`Happiness, Sadness, Anger, Anxiety`
+`Anger, Sadness, Happiness, Anxiousness`
 
-This order is used for presentation only and must not be interpreted as the actual experimental presentation sequence.
-
-Scene-to-emotion mapping must follow the published experimental protocol and verified dataset documentation:
-
-https://doi.org/10.1371/journal.pone.0307385
-
-Do not assume an emotion based solely on the numerical scene index. All notebooks must use the same verified mapping. Any unresolved mapping must be explicitly documented.
+This display order follows the confirmed scene indices in Section 4. Use the order from `src/plotting.py` when producing figures.
 
 #### Predicted valence
 
