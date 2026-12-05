@@ -225,26 +225,56 @@ Every notebook must import and use the shared plotting configuration.
 
 Do not independently redefine figure styles, colour palettes or typography within individual notebooks.
 
-### 7.1 Visual style
+## 7. Visualisation Standards
 
-All figures should be clean, professional and suitable for scientific publications.
+All figures must follow a consistent visual identity throughout the project, regardless of the contributor or notebook.
 
-- White figure and axes backgrounds.
-- Minimal visual clutter.
-- Subtle horizontal gridlines where useful.
+The primary visualisation principle is:
+
+**One analysis = one figure = one clear message.**
+
+### 7.1 General Figure Style
+
+- Use standalone figures for individual analyses.
+- Do not combine multiple independent analyses into a single figure.
+- Avoid multi-panel figures, subplot grids and composite layouts unless explicitly requested.
+- Keep figures simple, informative and publication-ready.
+- Use white figure and axes backgrounds.
 - Remove unnecessary top and right axis spines.
-- Avoid decorative elements, shadows and gradients.
-- Use consistent colours, markers and line styles.
-- Use consistent axis formatting across related figures.
-- Include units whenever applicable.
-- Avoid misleading axis truncation.
-- Use comparable axis limits for directly comparable panels.
-- Avoid unnecessary titles inside individual panels.
-- Use informative figure captions.
+- Use subtle gridlines only where useful.
+- Avoid excessive annotations, decorative elements and unnecessary legends.
+- Use concise and informative titles.
+- Use clear axis labels and appropriate units.
+- Maintain consistent axis limits for directly comparable analyses.
+- Avoid unnecessary empty space.
+- Prioritise readability over the amount of information displayed.
 
-### 7.2 Colour palettes
+Multi-panel figures may be considered during final manuscript preparation, but they should not be the default format for research notebooks.
 
-The following colour definitions must be used consistently throughout the project.
+### 7.2 Shared Plotting Configuration
+
+Maintain a central plotting module:
+
+`src/plotting.py`
+
+All notebooks must import and reuse the shared plotting configuration.
+
+The module should define:
+
+- Global Matplotlib styling
+- Colour palettes
+- Category ordering
+- Typography
+- Default figure dimensions
+- Marker and line styles
+- Heatmap configuration
+- Figure export functionality
+
+Do not independently redefine plotting styles within individual notebooks.
+
+Any changes to the shared visualisation configuration must be coordinated across contributors.
+
+### 7.3 Colour Palettes
 
 #### Emotional scenes
 
@@ -255,15 +285,21 @@ The following colour definitions must be used consistently throughout the projec
 | Anger | `#B96D64` |
 | Anxiety | `#8C79AA` |
 
-Default scene ordering:
+Default visualisation order:
 
 `Happiness, Sadness, Anger, Anxiety`
 
-This ordering is for presentation and does not imply chronological presentation order.
+This order is used for presentation only and must not be interpreted as the actual experimental presentation sequence.
+
+Scene-to-emotion mapping must follow the published experimental protocol and verified dataset documentation:
+
+https://doi.org/10.1371/journal.pone.0307385
+
+Do not assume an emotion based solely on the numerical scene index. All notebooks must use the same verified mapping. Any unresolved mapping must be explicitly documented.
 
 #### Predicted valence
 
-| Class | HEX |
+| Category | HEX |
 |---|---|
 | Low Valence | `#4878A8` |
 | High Valence | `#D2A044` |
@@ -287,166 +323,162 @@ This ordering is for presentation and does not imply chronological presentation 
 | Without narrative | `#9CA3AF` |
 | Missing or unavailable | `#D1D5DB` |
 
-Additional categories must be represented explicitly when present in the source data.
+#### General visualisations
 
-#### Correlation heatmaps
+| Element | HEX |
+|---|---|
+| Primary neutral colour | `#527DA8` |
+| Secondary neutral colour | `#287B80` |
+| Individual observations | `#94A3B8` |
+| Text and reference lines | `#374151` |
+| Gridlines | `#E5E7EB` |
 
-- Use a diverging colour palette.
-- Centre the colour scale at zero.
-- Use limits of −1 and +1 for correlation coefficients.
-- Use consistent colour limits across comparable heatmaps.
-- Annotate correlation coefficients where readable.
-- Clearly distinguish missing values from zero correlations.
+Use consistent colours for the same variables throughout the project.
 
-Suggested diverging palette: `RdBu_r`.
+### 7.4 Typography
 
-### 7.3 Typography
+Use `DejaVu Sans` as the default font family.
 
-Use `DejaVu Sans` as the default font family for cross-platform compatibility.
-
-| Element | Default size |
+| Element | Font size |
 |---|---:|
 | Figure title | 14 pt |
-| Subplot title | 12 pt |
-| Axis labels | 11 pt |
-| Tick labels | 10 pt |
-| Legend | 10 pt |
-| Panel labels | 13 pt, bold |
-| Annotations | 9–10 pt |
+| Axis labels | 12 pt |
+| Tick labels | 11 pt |
+| Legend | 10–11 pt |
+| Annotations | 10 pt |
 
-Figure text must remain readable when inserted into a scientific manuscript at its intended publication size.
+Titles should be concise and use sentence case.
 
-Do not use excessively small fonts to fit more information into a figure.
+Avoid excessively small fonts and lengthy text inside figures.
 
-### 7.4 Figure dimensions
+All figures must remain readable when included in a scientific manuscript.
 
-Use consistent figure dimensions as starting points:
+### 7.5 Figure Dimensions
+
+Use the following default dimensions as starting points:
 
 | Figure type | Size in inches |
 |---|---|
-| Single compact figure | 3.5 × 3 |
-| Standard single-panel figure | 6 × 4 |
-| Two-panel figure | 7.2 × 3.5 |
-| Four-panel figure | 7.2 × 6 |
-| Wide heatmap | 10 × 6 |
-| Exploratory diagnostic figure | 10 × 5 |
+| Standard figure | 7 × 4.5 |
+| Distribution plot | 7 × 4.5 |
+| Boxplot | 7 × 5 |
+| Scatter plot | 6 × 5 |
+| Correlation heatmap | 6 × 5 |
+| Participant-level heatmap | 7 × 8 |
+| Horizontal comparison plot | 8 × 5 |
+| Model performance comparison | 8 × 5 |
 
-Adapt dimensions when necessary to maintain readability.
+Adapt dimensions only when necessary for readability.
 
-Final publication figures should be adjusted to the target journal's column dimensions.
+Do not increase figure dimensions simply to accommodate multiple independent plots.
 
-### 7.5 Multi-panel figures
+### 7.6 Recommended Plot Types
 
-Prefer informative multi-panel figures over large numbers of disconnected plots.
-
-Use uppercase panel labels:
-
-**A, B, C, D, ...**
-
-Panel labels must be bold and consistently positioned in the upper-left corner.
-
-Related panels should share:
-
-- Axis limits where appropriate.
-- Colour palettes.
-- Category ordering.
-- Font sizes.
-- Legend conventions.
-
-Avoid repeating identical legends across panels.
-
-Each multi-panel figure should communicate a coherent scientific finding.
-
-### 7.6 Recommended plot types
-
-| Analysis | Preferred visualisation |
+| Analysis | Recommended figure |
 |---|---|
-| Score distributions | Histogram, violin plot, raincloud plot |
-| Discrete score distributions | Count plot, jittered observations |
-| Group comparisons | Boxplot with individual observations |
-| Paired scene comparisons | Paired dot plots, participant profiles |
+| Score distribution | Histogram or frequency plot |
+| Distribution across categories | Boxplot with individual observations |
+| Group-level estimates | Point plot with confidence intervals |
 | Participant-level responses | Heatmap |
-| Correlations | Annotated heatmap, scatter plot |
-| Statistical effects | Forest plot with confidence intervals |
+| Within-participant variability | Histogram or boxplot |
+| Paired observations | Paired dot plot |
+| Variable relationships | Scatter plot |
+| Correlations | Annotated correlation heatmap |
+| Statistical effects | Forest plot |
 | Factor interactions | Interaction plot |
-| Model comparisons | Point estimates with confidence intervals |
+| Model performance | Point plot or grouped bar chart |
 | Classification errors | Confusion matrix |
 | Regression performance | Observed versus predicted scatter plot |
-| Feature contributions | Horizontal importance plots |
-| Ablation studies | Performance difference plots |
+| Feature importance | Horizontal bar chart |
+| Ablation study | Performance comparison plot |
 
-Avoid using bar charts when distributions, individual observations or uncertainty intervals provide more meaningful information.
+Choose the simplest visualisation that communicates the result effectively.
 
-Avoid using violin plots or density estimates that misleadingly imply continuous values for highly discrete scores.
+For discrete questionnaire scores, prefer frequency plots, boxplots and jittered observations over potentially misleading smoothed density estimates.
 
-### 7.7 Statistical information in figures
+### 7.7 Statistical Information
 
-Where relevant, figures should include:
+Include statistical information only where relevant:
 
-- Sample sizes.
-- Individual observations.
-- Median and interquartile range.
-- Mean and standard deviation.
-- Confidence intervals.
-- Effect sizes.
-- Statistical significance annotations.
+- Sample sizes
+- Mean or median
+- Standard deviation or interquartile range
+- Confidence intervals
+- Effect sizes
+- Statistical significance
 
-Clearly specify which summary statistics and uncertainty measures are displayed.
+Clearly identify the displayed statistics and uncertainty measures.
 
-Do not add significance annotations without a corresponding statistical test.
+Do not overcrowd figures with numerical annotations.
 
-Do not treat repeated participant observations as independent samples when calculating confidence intervals.
+Detailed numerical results should be available in the corresponding CSV tables.
 
-### 7.8 Accessibility
+Do not treat repeated observations from the same participant as statistically independent.
 
-- Do not rely exclusively on colour to distinguish categories.
-- Use markers, line styles or direct labels when appropriate.
-- Ensure sufficient contrast between categories.
-- Avoid red-green-only comparisons.
-- Verify readability in grayscale where practical.
+### 7.8 Heatmaps
 
-### 7.9 Shared plotting module
+For correlation heatmaps:
 
-The shared `src/plotting.py` module should provide reusable functions such as:
+- Use `RdBu_r`.
+- Centre the colour scale at zero.
+- Use a consistent range from −1 to +1.
+- Display correlation coefficients to two decimal places.
+- Include a clearly labelled colour bar.
+- Distinguish missing values from zero correlations.
 
-```python
-set_plot_style()
-get_scene_palette()
-get_valence_palette()
-get_model_palette()
-add_panel_labels()
-save_figure()
-```
+For score-based heatmaps:
 
-All plotting defaults should be defined centrally.
+- Use an appropriate sequential colour palette, such as `cividis`.
+- Use consistent limits based on the actual questionnaire scale.
+- Avoid unnecessary participant identifiers or excessive tick labels.
 
-Any intentional change to the shared style must be documented and applied consistently to existing publication figures.
+### 7.9 Accessibility
 
-### 7.10 Figure export
+- Use colourblind-accessible visualisations where possible.
+- Do not rely exclusively on colour to communicate important differences.
+- Use markers, line styles or direct labels when necessary.
+- Ensure sufficient contrast.
+- Verify readability at publication size.
 
-Save every research figure in both formats:
+### 7.10 Figure Export
 
-- PNG — minimum 300 DPI.
-- PDF — vector format for publication.
+Every figure must be displayed individually within the notebook, directly after the corresponding analysis.
 
-Use 600 DPI for raster figures requiring additional detail.
+Save every figure in both formats:
 
-Display all figures within the notebook before saving.
+- PNG — minimum 300 DPI
+- PDF — vector format where applicable
 
-Ensure that labels, legends and annotations are not clipped.
+All figures must be saved in the corresponding notebook output directory:
 
-Use descriptive file names, for example:
+`outputs/<notebook_name>/figures/`
+
+Use descriptive and sequential file names.
+
+Example:
 
 ```text
-figure_01_empathy_distributions.png
-figure_01_empathy_distributions.pdf
-figure_02_participant_profiles.png
-figure_02_participant_profiles.pdf
-figure_03_cross_scene_correlations.png
-figure_03_cross_scene_correlations.pdf
+figure_01_empathy_distribution.png
+figure_01_empathy_distribution.pdf
+figure_02_empathy_by_scene.png
+figure_02_empathy_by_scene.pdf
+figure_03_scene_mean_empathy.png
+figure_03_scene_mean_empathy.pdf
 ```
 
+Save the numerical data underlying each important figure in the corresponding `tables/` directory.
+
+Verify that figure labels, legends and annotations are not clipped.
+
 Never use screenshots of notebook figures as publication figures.
+
+### 7.11 Final Visualisation Principle
+
+Figures should communicate scientific findings clearly and independently.
+
+Do not combine analyses merely to reduce the number of figures.
+
+A notebook with several clean, focused figures is preferred over a notebook with a few overcrowded composite figures.
 
 ## 8. Output Management
 
