@@ -72,6 +72,26 @@ The primary research dataset is:
 
 The dataset contains previously extracted sensor features, participant and scene identifiers, original arousal scores, predicted valence classes and state empathy scores.
 
+### Experimental Protocol and Scene Mapping
+
+All analyses must follow the experimental design described in the original published study protocol:
+
+Kizhevska, E., Šparemblek, K., & Luštrek, M. (2024). *Protocol of the study for predicting empathy during VR sessions using sensor data and machine learning*. PLOS ONE, 19(7), e0307385.
+
+https://doi.org/10.1371/journal.pone.0307385
+
+- Use the published protocol as the primary reference for interpreting the experimental design.
+- Verify scene-to-emotion mappings against the protocol and the original dataset documentation.
+- Account for different experimental versions, narrative conditions, actors and actor gender.
+- Do not assume that scene indices correspond to the same emotion across all experimental versions.
+- Do not confuse scene presentation order with the default visualisation order.
+- Define and maintain a single shared scene-mapping implementation in `src/scene_mapping.py`.
+- All notebooks must reuse the same verified mapping.
+- Document any discrepancies between the published protocol and the collected dataset.
+- Never infer missing experimental mappings without supporting evidence.
+
+For visualisation purposes, use the following consistent display order: Happiness, Sadness, Anger, Anxiety. This order does not represent the actual experimental presentation sequence.
+
 ### Requirements
 
 - Preserve the existing sensor features.
