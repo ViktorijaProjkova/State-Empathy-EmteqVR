@@ -1,0 +1,76 @@
+experiment: E01
+architecture: early_fusion
+inputs: [sensors]
+feature_representations: [FS01, FS02]
+random_seed: 42
+preprocessing:
+  imputation: median
+  scaling: model_specific
+balancing: none
+feature_selection: none
+validation:
+  outer: leave_one_participant_out
+  inner: saved_participant_groups
+  inner_folds: 5
+  split_manifest: outputs/07_baseline_models/splits/nested_participant_splits.json
+output:
+  directory: outputs/07_baseline_models/experiments/E01
+  checkpoint_every_outer_folds: 8
+  persist_estimators: false
+
+targets:
+  T01: regression
+  T02-A: binary
+  T02-B: binary
+  T03-A: multiclass
+  T03-C: multiclass
+  T04-A: ordinal
+  T04-C: ordinal
+
+# Each list is an ordered set of candidate dictionaries. Ties take the first.
+# Compact pilot budget, with no exhaustive Cartesian grids for the tree ensembles.
+models:
+  regression:
+    dummy: [{}]
+    ridge: [{alpha: 0.1}, {alpha: 10.0}, {alpha: 100.0}]
+    elastic_net: [{alpha: 0.01, l1_ratio: 0.5}, {alpha: 0.1, l1_ratio: 0.5}, {alpha: 0.1, l1_ratio: 0.9}]
+    linear_svr: [{C: 0.01, loss: squared_epsilon_insensitive}, {C: 0.1, loss: squared_epsilon_insensitive}]
+    rbf_svr: [{C: 0.1, gamma: scale}, {C: 1.0, gamma: scale}, {C: 1.0, gamma: 0.01}]
+    random_forest: &forest
+      - {n_estimators: 48, max_depth: 3, min_samples_leaf: 5}
+      - {n_estimators: 48, max_depth: 6, min_samples_leaf: 2}
+    extra_trees: *forest
+    xgboost: &xgb
+      - {n_estimators: 40, max_depth: 2, learning_rate: 0.1}
+      - {n_estimators: 40, max_depth: 3, learning_rate: 0.1}
+    catboost: &cat
+      - {iterations: 40, depth: 3, learning_rate: 0.1}
+      - {iterations: 40, depth: 5, learning_rate: 0.1}
+  binary: &nominal
+    dummy: [{}]
+    logistic: [{C: 0.01}, {C: 0.1}, {C: 1.0}]
+    linear_svm: [{C: 0.01}, {C: 0.1}, {C: 1.0}]
+    rbf_svm: [{C: 0.1, gamma: scale}, {C: 1.0, gamma: scale}, {C: 1.0, gamma: 0.01}]
+    random_forest: *forest
+    extra_trees: *forest
+    xgboost: *xgb
+    catboost: *cat
+  multiclass: *nominal
+  ordinal:
+    dummy: [{}]
+    ordinal_logistic: [{alpha: 1.0}, {alpha: 0.1}, {alpha: 0.01}]
+    cumulative_threshold: [{C: 0.01}, {C: 0.1}, {C: 1.0}]
+
+evaluation:
+  regression:
+    primary: mae
+    secondary: [rmse, r2, pearson, spearman, median_absolute_error]
+  binary:
+    primary: balanced_accuracy
+    secondary: [macro_f1, accuracy, precision, recall, specificity, roc_auc, confusion_matrix, per_class]
+  multiclass:
+    primary: balanced_accuracy
+    secondary: [macro_f1, weighted_f1, accuracy, per_class, confusion_matrix]
+  ordinal:
+    primary: mean_absolute_rank_error
+    secondary: [quadratic_weighted_kappa, balanced_accuracy, macro_f1, adjacent_category_error_rate, two_category_error_rate, confusion_matrix, per_class]
