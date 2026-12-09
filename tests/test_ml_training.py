@@ -173,3 +173,9 @@ def test_runner_resumes_partial_and_complete_results(prepared, tmp_path, monkeyp
     assert len(read_json(paths["training_metadata"])["folds"]) == 96
     assert run_configuration(run, experiment) == result
     assert len(resumed) == 95
+    describe = experiment_runner._configuration
+    monkeypatch.setattr(experiment_runner, "_configuration", lambda data, choice: {
+        **describe(data, choice), "repository_base_commit": "a-new-documentation-revision",
+    })
+    assert run_configuration(run, experiment) == result
+    assert len(resumed) == 95

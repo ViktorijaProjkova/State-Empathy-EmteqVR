@@ -14,7 +14,7 @@ validation:
   inner_folds: 5
   split_manifest: outputs/07_baseline_models/splits/nested_participant_splits.json
 output:
-  directory: outputs/07_baseline_models/experiments/E01
+  directory: outputs/07_baseline_models/experiments/initial_experiments/E01
   checkpoint_every_outer_folds: 8
   persist_estimators: false
 

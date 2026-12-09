@@ -1,0 +1,12 @@
+experiment: E02
+baseline_plan: configs/baseline_experiments.yaml
+expected_baseline_configurations: 94
+feature_representations:
+  FS01-V: FS01
+  FS02-V: FS02
+valence_directory: valence_model
+valence_source: data/video_level_valence_arousal_minmax.csv
+output:
+  directory: outputs/08_three_stage_model/experiments/initial_experiments/E02
+  checkpoint_every_outer_folds: 8
+  persist_estimators: false
