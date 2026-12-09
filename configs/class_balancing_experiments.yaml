@@ -1,0 +1,9 @@
+phase: class_balancing
+initial_plans:
+  E01: configs/baseline_experiments.yaml
+  E02: configs/three_stage_experiments.yaml
+target: T02-A
+sensor_representations: [FS01, FS02]
+algorithms: [logistic, rbf_svm, random_forest, extra_trees, xgboost]
+strategies: [class_weight, random_oversampling]
+expected_new_configurations: 40

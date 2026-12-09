@@ -25,6 +25,7 @@ Multiple researchers contribute to this repository. All contributions must follo
 - Never fabricate, simulate or manually adjust experimental results.
 - Report unexpected or negative results transparently.
 - Prioritise scientific correctness and reproducibility over predictive performance.
+- Work sequentially from the research question through results, interpretation and an explicit decision about the next phase.
 
 ## 3. Repository Structure
 
@@ -38,6 +39,7 @@ State-Empathy-EmteqVR/
 ├── valence_model/
 ├── notebooks/
 ├── src/
+│   ├── ml/
 │   ├── plotting.py
 │   ├── data_utils.py
 │   ├── statistics.py
@@ -63,6 +65,19 @@ Additional modules and directories should only be introduced when necessary.
 | `configs/` | Experimental configurations |
 | `tests/` | Validation and implementation tests |
 | `manuscript/` | Scientific publication materials |
+
+### Shared machine learning package
+
+Keep reusable machine learning functionality under `src/ml/`. Subsequent
+notebooks must reuse this package and focus on experiment orchestration,
+figures, numerical results and interpretation. The target and feature audit
+uses `data.py`, `targets.py`, `features.py` and `splits.py` for data integrity,
+target definitions, sensor representations and participant-grouped validation.
+Add preprocessing, model, training, fusion, evaluation and persistence modules
+only as their functionality is needed.
+
+Define later training experiments in human-readable configurations under
+`configs/baseline_experiments.yaml` and `configs/three_stage_experiments.yaml`.
 
 ## 4. Dataset Rules
 
@@ -171,6 +186,11 @@ The previously reported notebook balanced accuracy was 70.54%. This discrepancy 
 ## 6. Notebook Conventions
 
 Each notebook must address a clearly defined research objective.
+
+The machine learning workflow uses exactly three notebook positions. Notebook 07
+contains all sensor-only phases, Notebook 08 contains the corresponding predicted
+Valence phases, and Notebook 09 integrates completed results for final analyses.
+Keep approved phases in these notebooks and preserve Notebooks 01–06.
 
 Use sequential notebook numbering:
 
@@ -516,6 +536,9 @@ Only create subdirectories that are relevant to the notebook.
 - Use descriptive file names and consistent numbering.
 - Save intermediate artifacts when they prevent unnecessary recomputation.
 - Do not generate HTML reports.
+- Organise files by phase in each notebook’s output directory. Preserve completed results,
+  manifests and fingerprints, and avoid duplicate artifacts. Show only the figures
+  and tables needed to interpret the current research question.
 
 ## 9. Statistical Analysis
 
@@ -587,6 +610,8 @@ Maintain participant-independent validation throughout the study.
 - Use identical eligible samples and validation splits across directly comparable experiments.
 - Save validation split definitions.
 - Do not optimise models using outer test predictions.
+- Give E01 and E02 equivalent preprocessing, balancing, feature strategies, search
+  budgets and evaluation rules. Allow independent candidate selection on the same inner folds.
 
 ### 10.3 Data leakage prevention
 
@@ -599,6 +624,10 @@ The following operations must be performed exclusively within the appropriate tr
 - Hyperparameter optimisation
 - Threshold optimisation
 - Probability calibration
+
+Apply any resampling only to training observations. Keep every original observation
+in the held-out evaluation. Preserve saved results when changing a target definition,
+and version corrected targets separately with the reason and scope of the change.
 
 For the proposed three-stage architecture, participant separation must be preserved throughout the existing valence architecture and the new state empathy model.
 
