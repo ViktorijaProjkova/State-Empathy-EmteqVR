@@ -258,10 +258,15 @@ def _train_fold(data: RunData, experiment: Experiment, fold: OuterSplit):
     extra = {} if data.valence is None else {"valence_by_split": data.valence[fold.outer.name]}
     if experiment.balancing != "none":
         extra["balancing"] = experiment.balancing
-    return train_outer_fold(
+    rows, metadata = train_outer_fold(
         data.frame, data.features[experiment.representation], fold, DEFINITIONS[experiment.target],
         experiment.model, experiment.candidates, data.config["random_seed"], **extra,
     )
+    if data.config.get("attach_svm_percentile_scores") and experiment.model == "rbf_svm":
+        from .actual_valence_reference import attach_svm_percentile_scores
+
+        attach_svm_percentile_scores(data, experiment, fold, rows, metadata)
+    return rows, metadata
 
 
 def _cached_configuration(paths: dict[str, Path], config: dict) -> dict | None:
@@ -316,7 +321,7 @@ def run_configuration(data: RunData, experiment: Experiment) -> dict:
         row for fold in data.folds for row in fold_outputs[fold.outer.name]["predictions"]
     ]).sort_values(KEYS)
     verify_predictions(data.frame, rows, data.folds)
-    binary_scores = rows.get("probability_class_1", rows.get("decision_score_class_1"))
+    binary_scores = rows.get("roc_score", rows.get("probability_class_1", rows.get("decision_score_class_1")))
     metrics = evaluate(definition.task, rows["encoded_target"].to_numpy(), rows["prediction"].to_numpy(),
                        definition.classes, binary_scores.to_numpy() if binary_scores is not None else None)
     details = [fold_outputs[fold.outer.name]["training"] for fold in data.folds]

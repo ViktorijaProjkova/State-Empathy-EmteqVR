@@ -38,6 +38,8 @@ State-Empathy-EmteqVR/
 ├── data/
 ├── valence_model/
 ├── notebooks/
+│   ├── 07_ml_multimodal_fusion.ipynb
+│   └── experiments/
 ├── src/
 │   ├── ml/
 │   ├── plotting.py
@@ -46,6 +48,8 @@ State-Empathy-EmteqVR/
 │   ├── modelling.py
 │   └── evaluation.py
 ├── outputs/
+│   ├── 07_ml_multimodal_fusion/
+│   └── experiments/
 ├── configs/
 ├── tests/
 └── manuscript/
@@ -76,8 +80,12 @@ target definitions, sensor representations and participant-grouped validation.
 Add preprocessing, model, training, fusion, evaluation and persistence modules
 only as their functionality is needed.
 
-Define later training experiments in human-readable configurations under
-`configs/baseline_experiments.yaml` and `configs/three_stage_experiments.yaml`.
+Use a human-readable phase configuration and the shared ML package for new work.
+The baseline and three-stage configurations remain historical protocols. The
+final R02 procedure uses `configs/final_r02.yaml` with the archived R02 panel
+in `configs/multimodal_fusion_refinement.yaml`.
+Canonical archive locations and compatibility links are recorded in
+`configs/research_output_layout.json`.
 
 ## 4. Dataset Rules
 
@@ -187,12 +195,10 @@ The previously reported notebook balanced accuracy was 70.54%. This discrepancy 
 
 Each notebook must address a clearly defined research objective.
 
-The machine learning workflow uses exactly three notebook positions. Notebook 07
-contains all sensor-only phases, Notebook 08 contains the corresponding predicted
-Valence phases, and Notebook 09 integrates completed results for final analyses.
-Keep approved phases in these notebooks and preserve Notebooks 01–06.
-
-Use sequential notebook numbering:
+The retrospectively nominated R02 Standardised Multimodal Fusion procedure is the main ML workflow in
+`notebooks/07_ml_multimodal_fusion.ipynb`. Keep notebooks 01–06 unchanged.
+Keep historical research notebooks in the local archive. The original baseline
+and three-stage notebooks are part of the earlier repository history.
 
 ```text
 01_dataset_preparation.ipynb
@@ -201,10 +207,16 @@ Use sequential notebook numbering:
 04_affective_analysis.ipynb
 05_sensor_analysis.ipynb
 06_statistical_analysis.ipynb
-07_baseline_models.ipynb
-08_three_stage_model.ipynb
-09_results_analysis.ipynb
+07_ml_multimodal_fusion.ipynb
 ```
+
+Use verified cached results for routine runs of completed analyses. Run primary
+reproductions in a separate directory. Identify deployment refits separately
+from held-out evaluations and record their grouped selection and feature
+provenance. A final all-development refit may use each development participant's
+single verified held-out Valence prediction for its training matrix. This
+exception applies only after model selection and does not define a new
+participant-independent evaluation.
 
 ### Standard notebook structure
 
@@ -500,7 +512,15 @@ A notebook with several clean, focused figures is preferred over a notebook with
 
 All generated outputs must be saved under the repository-level `outputs/` directory.
 
-Each notebook must have its own output directory matching its name.
+Use `outputs/07_ml_multimodal_fusion/` for the main ML workflow and
+`outputs/experiments/<notebook_name>/` for historical experiments. Keep phase,
+experiment arm and artifact roles explicit. The final R02 replay, specification
+and checksums live under `outputs/07_ml_multimodal_fusion/final_r02/`. Its
+versioned deployment exports live under `models/r02_standardised_v1/`.
+The canonical Iteration 3 evaluation remains archived under `evaluation/`,
+and its deployment files have an archive view in `models/iteration_3/`.
+Preserve the legacy relative-path links needed for archived fingerprints.
+Save reporting outputs under `final_r02/interpretation/`.
 
 Example:
 
