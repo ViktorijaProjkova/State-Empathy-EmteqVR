@@ -1,0 +1,24 @@
+phase: multimodal_fusion_optimisation
+target: T02-A
+selection_metric: balanced_accuracy
+random_seed: 42
+balanced_accuracy_goal: 0.60
+bootstrap_draws: 5000
+candidate_budget_per_arm: 42
+# All RBF SVM and logistic candidates in the frozen Iteration 1 search, by candidate ID.
+early_fusion_candidate_ids: [5, 8, 14, 16, 18, 19, 21, 25, 26, 27, 35, 41]
+modality_profiles:
+  B01: {representation: FS01, model: logistic, parameters: {C: 0.10}, balancing: class_weight, preparation: redundancy}
+  B02: {representation: FS02, model: logistic, parameters: {C: 0.10}, balancing: random_oversampling, preparation: correlation}
+  B03: {representation: FS01, model: rbf_svm, parameters: {C: 0.50, gamma: scale}, balancing: class_weight, preparation: correlation}
+  B04: {representation: FS02, model: rbf_svm, parameters: {C: 0.50, gamma: scale}, balancing: random_oversampling, preparation: correlation}
+  B05: {representation: FS01, model: extra_trees, parameters: {n_estimators: 40, max_depth: 3, min_samples_leaf: 5, max_features: sqrt}, balancing: class_weight, preparation: redundancy}
+stacking_fusion_models:
+  - {model: logistic, parameters: {C: 0.05}, balancing: class_weight}
+  - {model: logistic, parameters: {C: 0.25}, balancing: random_oversampling}
+  - {model: rbf_svm, parameters: {C: 0.50, gamma: scale}, balancing: class_weight}
+hybrid_fusion_models:
+  - {model: logistic, parameters: {C: 0.03}, balancing: class_weight, preparation: correlation}
+  - {model: logistic, parameters: {C: 0.12}, balancing: random_oversampling, preparation: redundancy}
+  - {model: rbf_svm, parameters: {C: 0.50, gamma: scale}, balancing: class_weight, preparation: correlation}
+spearman_cutoff: 0.95

@@ -1,0 +1,53 @@
+phase: joint_optimisation
+target: T02-A
+selection_metric: balanced_accuracy
+random_seed: 42
+initial_plans:
+  E01: configs/baseline_experiments.yaml
+  E02: configs/three_stage_experiments.yaml
+historical_reference: {representation: FS01, model: logistic}
+sensor_representations: [FS01, FS02]
+balancing: [none, class_weight, random_oversampling]
+# Six stratified random draws per family, matched across both arms and all outer folds.
+trials_per_family: 6
+feature_preparation:
+  - {method: all}
+  - {method: constant_duplicate}
+  - {method: correlation}
+  - {method: mutual_information, sensor_count: 12}
+  - {method: mutual_information, sensor_count: 24}
+  - {method: tree_importance, sensor_count: 16}
+spearman_cutoff: 0.95
+tree_selector: {n_estimators: 64, max_depth: 5, min_samples_leaf: 4, max_features: sqrt}
+models:
+  logistic:
+    C: [0.005, 0.02, 0.08, 0.32, 1.28, 5.12]
+  linear_svm:
+    C: [0.001, 0.004, 0.016, 0.064, 0.256, 1.024]
+  rbf_svm:
+    C: [0.05, 0.15, 0.5, 1.5, 5.0, 15.0]
+    gamma: [0.001, 0.003, 0.01, 0.03, 0.10, scale]
+  random_forest: &forest
+    n_estimators: [48, 64, 80, 96, 128, 160]
+    max_depth: [2, 3, 4, 6, 9, null]
+    min_samples_leaf: [2, 3, 4, 6, 9, 12]
+    max_features: [sqrt, 0.25, 0.35, 0.50, 0.75, 1.0]
+  extra_trees: *forest
+  xgboost:
+    n_estimators: [32, 40, 56, 72, 96, 128]
+    max_depth: [1, 2, 3, 4, 5, 6]
+    min_child_weight: [1, 2, 3, 4, 6, 8]
+    learning_rate: [0.02, 0.035, 0.06, 0.10, 0.16, 0.25]
+    colsample_bytree: [0.45, 0.55, 0.65, 0.75, 0.90, 1.0]
+    reg_lambda: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+  catboost:
+    iterations: [32, 40, 56, 72, 96, 128]
+    depth: [2, 3, 4, 5, 6, 7]
+    learning_rate: [0.02, 0.035, 0.06, 0.10, 0.16, 0.25]
+    rsm: [0.45, 0.55, 0.65, 0.75, 0.90, 1.0]
+    l2_leaf_reg: [0.5, 1.0, 2.0, 3.0, 6.0, 12.0]
+threshold_search:
+  probability: [0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
+  svm_percentile_offset: [-0.30, -0.25, -0.20, -0.15, -0.10, 0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
+bootstrap_draws: 5000
+balanced_accuracy_goal: 0.60

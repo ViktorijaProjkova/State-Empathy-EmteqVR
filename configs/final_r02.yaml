@@ -1,0 +1,11 @@
+version: r02_standardised_v1
+experiment: R02 standardised
+dataset: data/state_empathy_dataset.csv
+target: T02-A
+candidate_budget_per_arm: 42
+primary_metric: balanced_accuracy
+feature_representations: [FS01, FS02]
+evaluation: saved_nested_lopo
+refit_selection: mean_saved_grouped_inner_balanced_accuracy_per_candidate_and_cut
+refit_stacking_scores: leave_one_participant_out
+inference_valence: valence_model/final/valence_pipeline.joblib
