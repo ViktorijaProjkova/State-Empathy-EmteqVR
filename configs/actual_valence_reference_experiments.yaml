@@ -1,0 +1,10 @@
+phase: actual_valence_reference
+experiment: E05
+class_balancing_plan: configs/class_balancing_experiments.yaml
+target: T02-A
+balancing: random_oversampling
+feature_selection: F0
+decision_threshold: default
+out_of_scale_policy: retain_as_recorded
+expected_new_configurations: 10
+checkpoint_every_outer_folds: 8

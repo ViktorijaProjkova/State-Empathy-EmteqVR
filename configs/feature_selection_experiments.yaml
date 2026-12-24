@@ -1,0 +1,10 @@
+phase: feature_selection
+class_balancing_plan: configs/class_balancing_experiments.yaml
+target: T02-A
+balancing: random_oversampling
+decision_threshold: default
+strategies: [F0, F1, F2]
+spearman_threshold: 0.95
+mutual_information_sensor_counts: [10, 20]
+expected_new_configurations_per_arm: 20
+checkpoint_every_outer_folds: 8

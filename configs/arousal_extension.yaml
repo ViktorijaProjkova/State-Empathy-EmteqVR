@@ -1,0 +1,21 @@
+version: r02_arousal_extension_v1
+base_protocol: r02_standardised_v1
+base_configuration: configs/final_r02.yaml
+dataset: data/state_empathy_dataset.csv
+target: T02-A
+arousal_column: target_arousal
+arousal_scale: [0, 1, 2, 3, 4]
+arousal_stage: final_empathy_fusion
+arm_inputs:
+  E01: [sensors]
+  E02: [sensors, fold_predicted_valence]
+  E03: [sensors, target_arousal]
+  E04: [sensors, fold_predicted_valence, target_arousal]
+frozen_arms: [E01, E02]
+new_arms: [E03, E04]
+primary_metric: balanced_accuracy
+candidate_budget_per_arm: 42
+validation: saved_nested_lopo
+bootstrap_draws: 5000
+random_seed: 42
+dummy_balanced_accuracy: 0.50

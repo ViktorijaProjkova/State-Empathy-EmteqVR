@@ -1,0 +1,17 @@
+phase: final_ensemble_optimisation
+target: T02-A
+selection_metric: balanced_accuracy
+random_seed: 42
+balanced_accuracy_goal: 0.60
+bootstrap_draws: 5000
+candidate_budget_per_arm: 41
+# Preserve all five fixed Iteration 3 modality profiles. The paired global
+# representation follows the profile's FS01 or FS02 sensor representation.
+global_models:
+  FS01: {representation: FS01, model: rbf_svm, parameters: {C: 0.5, gamma: 0.10}, balancing: class_weight, preparation: correlation}
+  FS02: {representation: FS02, model: rbf_svm, parameters: {C: 0.5, gamma: 0.05}, balancing: class_weight, preparation: correlation}
+ensemble_fusion_models:
+  - {model: logistic, parameters: {C: 0.05}, balancing: class_weight}
+  - {model: logistic, parameters: {C: 0.50}, balancing: none}
+  - {model: rbf_svm, parameters: {C: 0.25, gamma: scale}, balancing: none}
+  - {model: rbf_svm, parameters: {C: 1.0, gamma: scale}, balancing: class_weight}
