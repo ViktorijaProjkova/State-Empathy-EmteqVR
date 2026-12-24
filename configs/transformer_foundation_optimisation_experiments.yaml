@@ -1,0 +1,42 @@
+phase: transformer_foundation_optimisation
+target: T02-A
+selection_metric: balanced_accuracy
+random_seed: 42
+balanced_accuracy_goal: 0.60
+bootstrap_draws: 5000
+probability_thresholds: [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75]
+packages:
+  torch: '2.9.1'
+  rtdl-revisiting-models: '0.0.2'
+  tabpfn: '8.1.0'
+tabpfn:
+  repository: Prior-Labs/TabPFN-v2-clf
+  revision: a7e9a4696dd0efbd0e64a705645e0d137ca2de72
+  checkpoint: tabpfn-v2-classifier-v2_default.ckpt
+  sha256: cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49
+  n_estimators: 1
+  max_estimated_wall_seconds: 1800
+  batch_invariance_atol: 0.00002
+  runtime_dependencies:
+    scikit-learn: '1.8.0'
+    lightgbm: '4.6.0'
+    safetensors: '0.7.0'
+    einops: '0.8.1'
+    huggingface-hub: '0.36.0'
+    pydantic-settings: '2.12.0'
+    fsspec: '2025.12.0'
+    hf-xet: '1.2.0'
+    python-dotenv: '1.2.1'
+    tqdm: '4.67.1'
+neural:
+  max_epochs: 12
+  patience: 4
+  minimum_epochs_evaluated: 5
+candidates:
+  - {id: D01, family: TFM01, representation: FS01, preparation: all, balancing: none}
+  - {id: D02, family: TFM01, representation: FS02, preparation: redundancy, balancing: random_oversampling}
+  - {id: S01, family: TFM02, profile: B03, balancing: none}
+  - {id: S02, family: TFM02, profile: B04, balancing: random_oversampling}
+  - {id: M01, family: TFM03, representation: FS01, balancing: class_weight, width: 8, heads: 2, depth: 1, dropout: 0.1, learning_rate: 0.002, weight_decay: 0.01, batch_size: 32}
+  - {id: M02, family: TFM03, representation: FS02, balancing: none, width: 16, heads: 4, depth: 1, dropout: 0.3, learning_rate: 0.001, weight_decay: 0.03, batch_size: 32}
+  - {id: F01, family: TFM04, representation: FS01, balancing: class_weight, width: 8, heads: 2, depth: 1, dropout: 0.2, learning_rate: 0.002, weight_decay: 0.01, batch_size: 32}

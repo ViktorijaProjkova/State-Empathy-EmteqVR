@@ -197,8 +197,10 @@ Each notebook must address a clearly defined research objective.
 
 The retrospectively nominated R02 Standardised Multimodal Fusion procedure is the main ML workflow in
 `notebooks/07_ml_multimodal_fusion.ipynb`. Keep notebooks 01–06 unchanged.
-Keep historical research notebooks in the local archive. The original baseline
-and three-stage notebooks are part of the earlier repository history.
+The byte-identical Iteration 3 notebook is archived as
+`notebooks/experiments/07_multimodal_fusion_iteration_3_archive.ipynb`.
+Group historical E01 and E02 investigations by research question under
+`notebooks/experiments/`.
 
 ```text
 01_dataset_preparation.ipynb
@@ -208,6 +210,18 @@ and three-stage notebooks are part of the earlier repository history.
 05_sensor_analysis.ipynb
 06_statistical_analysis.ipynb
 07_ml_multimodal_fusion.ipynb
+experiments/
+├── 01_initial_models_and_targets.ipynb
+├── 02_class_balancing_and_thresholds.ipynb
+├── 03_feature_selection.ipynb
+├── 04_actual_valence_reference.ipynb
+├── 05_joint_and_valence_aware_optimisation.ipynb
+├── 06_multimodal_fusion_and_ensembles.ipynb
+├── 07_transformer_foundation_models.ipynb
+├── 07_multimodal_fusion_iteration_3_archive.ipynb
+├── 08_selective_multimodal_stacking.ipynb
+├── 09_additional_sensor_features.ipynb
+└── 10_multimodal_fusion_refinement.ipynb
 ```
 
 Use verified cached results for routine runs of completed analyses. Run primary
@@ -518,9 +532,8 @@ experiment arm and artifact roles explicit. The final R02 replay, specification
 and checksums live under `outputs/07_ml_multimodal_fusion/final_r02/`. Its
 versioned deployment exports live under `models/r02_standardised_v1/`.
 The canonical Iteration 3 evaluation remains archived under `evaluation/`,
-and its deployment files have an archive view in `models/iteration_3/`.
-Preserve the legacy relative-path links needed for archived fingerprints.
-Save reporting outputs under `final_r02/interpretation/`.
+and its deployment files have an archive view in `models/iteration_3/`. Preserve the legacy relative-path
+links needed for archived fingerprints and avoid copying the files behind them.
 
 Example:
 

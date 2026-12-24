@@ -1,0 +1,9 @@
+phase: additional_sensor_features
+representation: FS03
+target: T02-A
+reference_protocol: configs/multimodal_fusion_optimisation_experiments.yaml
+selection_metric: balanced_accuracy
+candidate_budget_per_arm: 42
+random_seed: 42
+bootstrap_draws: 5000
+balanced_accuracy_goal: 0.60

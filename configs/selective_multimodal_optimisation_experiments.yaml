@@ -1,0 +1,41 @@
+phase: selective_multimodal_optimisation
+target: T02-A
+selection_metric: balanced_accuracy
+random_seed: 42
+balanced_accuracy_goal: 0.60
+bootstrap_draws: 5000
+candidate_budget_per_arm: 26
+spearman_cutoff: 0.95
+
+# Native-decision balanced accuracy within the training participants of each base producer.
+base_candidates:
+  L1: {representation: FS01, model: logistic, parameters: {C: 0.10}, balancing: class_weight, preparation: redundancy}
+  L2: {representation: FS02, model: logistic, parameters: {C: 0.25}, balancing: none, preparation: redundancy}
+  S1: {representation: FS01, model: rbf_svm, parameters: {C: 0.50, gamma: scale}, balancing: class_weight, preparation: correlation}
+  S2: {representation: FS02, model: rbf_svm, parameters: {C: 1.00, gamma: scale}, balancing: class_weight, preparation: correlation}
+  T1: {representation: FS01, model: extra_trees, parameters: {n_estimators: 24, max_depth: 3, min_samples_leaf: 5, max_features: sqrt}, balancing: class_weight, preparation: redundancy}
+  T2: {representation: FS02, model: extra_trees, parameters: {n_estimators: 24, max_depth: 4, min_samples_leaf: 8, max_features: sqrt}, balancing: class_weight, preparation: redundancy}
+
+# One fixed regression producer per modality. Entry into fusion is selected by binary balanced accuracy.
+ridge: {representation: FS01, parameters: {alpha: 20.0}, preparation: redundancy}
+reduced_subsets:
+  facial: [facial_activation, emg_activation, expression]
+  emg_and_cardiorespiratory: [emg_activation, breathing, hrv]
+
+# Two L2 options across all eight subsets, plus six all-classification-score alternatives
+# and four Ridge-informed alternatives, for 26 complete pipelines per arm.
+fusion_groups:
+  selective:
+    - {model: logistic, parameters: {C: 0.08}, balancing: class_weight}
+    - {model: logistic, parameters: {C: 0.30}, balancing: none}
+  all_modalities:
+    - {model: logistic, parameters: {C: 0.02}, balancing: class_weight}
+    - {model: logistic, parameters: {C: 0.30}, balancing: class_weight}
+    - {model: logistic, parameters: {C: 0.20, solver: saga, l1_ratio: 0.25}, balancing: class_weight}
+    - {model: logistic, parameters: {C: 0.30, solver: saga, l1_ratio: 0.50}, balancing: none}
+    - {model: rbf_svm, parameters: {C: 0.35, gamma: scale}, balancing: class_weight}
+    - {model: rbf_svm, parameters: {C: 0.75, gamma: scale}, balancing: none}
+
+threshold_search:
+  probability: [0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+  svm_percentile_offset: [-0.10, -0.05, 0.0, 0.05, 0.10]
