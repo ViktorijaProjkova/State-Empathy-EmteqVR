@@ -1,0 +1,44 @@
+\section{STATISTICAL ANALYSIS}
+
+\subsection{Empathy across emotional scenes}
+
+Mean State Empathy was highest during Happiness (2.89), followed by Anger (2.40), Sadness (2.27) and Anxiousness (2.05), with substantial within-scene variability (Figure~\ref{fig:scenes}). A Friedman test across 96 participant blocks gave $\chi^2(3)=54.08$, \mbox{$p=1.1\times10^{-11}$} and Kendall's $W=0.188$. Happiness exceeded Anger, Sadness and Anxiousness (all Holm-adjusted $p<0.001$, rank-biserial effects 0.57, 0.65 and 0.83). Among the remaining pairs, only Anger exceeded Anxiousness (Holm-adjusted $p<0.001$, rank-biserial effect 0.45). Mean participant scores by video version ranged from 2.10 to 2.54 (Kruskal--Wallis $H=7.75$, $p=0.101$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figure_01_empathy_by_scene.pdf}
+\caption{State Empathy across emotional scenes ($n=96$ each). Boxes mark the interquartile range and median. Whiskers span the observed range.}
+\label{fig:scenes}
+\end{figure}
+
+Valence and Arousal varied by scene (Kendall's $W=0.727$ and $0.290$, respectively, both Holm-adjusted $p<0.001$). Despite its higher empathy, Happiness had the most pleasant Valence and lowest mean Arousal. Valence analysis used 95 complete participant blocks after excluding the out-of-scale response. Arousal analysis used all 96.
+
+\subsection{Affect and State Empathy}
+
+Linear mixed-effects models with participant random intercepts adjusted for scene and video version. Adding within-participant affect terms improved fit over the between-participant model (likelihood-ratio $\chi^2(2)=40.66$, Holm-adjusted $p=4.45\times10^{-9}$). A one-step increase in Arousal was associated with 0.30 more empathy points within participants (95\% CI 0.20 to 0.39) and 0.48 points between participants (95\% CI 0.30 to 0.66). The linear within-participant Valence estimate was 0.01 (95\% CI $-0.11$ to 0.14).
+
+Mean empathy was lowest at neutral Valence (1.73) and higher towards both ends of the scale (Figure~\ref{fig:valence}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{figure_02_empathy_by_valence.pdf}
+\caption{State Empathy by Valence rating, from 0 (most pleasant) to 4 (most unpleasant). Distributions are unadjusted.}
+\label{fig:valence}
+\end{figure}
+
+In a post hoc model, distance from neutral increased marginal $R^2$ by 0.174 beyond scene and video version (likelihood-ratio $\chi^2(1)=83.97$, unadjusted $p<0.001$). Adding Valence direction after accounting for distance gave unadjusted $p=0.77$. Only four observations had Valence opposite to the portrayed emotion, so the congruence contrast mainly distinguished neutral from congruent ratings. Among the 301 valid non-neutral observations, predicted Valence achieved 70.38\% balanced accuracy against self-report (Cohen's $\kappa=0.37$). Its adjusted association with continuous empathy was 0.04 points (95\% CI $-0.12$ to 0.21). We therefore test whether the binary class adds information to the direct sensor representation.
+
+Figure~\ref{fig:arousal} shows empathy by Arousal rating.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.96\linewidth]{figure_03_empathy_by_arousal.pdf}
+\caption{State Empathy by Arousal rating, from 0 (lower activation) to 4 (higher activation). Distributions are unadjusted.}
+\label{fig:arousal}
+\end{figure}
+
+Median empathy was higher at Arousal rating 4 than at rating 1. Happiness accounted for 29 of the 33 scenes rated 0, illustrating how scene composition shapes the descriptive medians.
+
+\subsection{Physiological responses}
+
+Zygomaticus EMG, corrugator EMG and the root mean square of successive beat interval differences (RMSSD) varied by scene (Kendall's $W=0.231$, $0.053$ and $0.047$, respectively, all Holm-adjusted $p<0.05$ within the targeted family). To test their joint explanatory value, we added them and mean heart rate to the affect-adjusted model. Marginal $R^2$ increased by 0.012 (likelihood-ratio $\chi^2(4)=4.79$, Holm-adjusted $p=0.310$). In the 36-feature screen, no association survived false-discovery-rate correction.
