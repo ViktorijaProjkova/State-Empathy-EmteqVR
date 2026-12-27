@@ -1,0 +1,15 @@
+% Compile from paper/figures with pdfLaTeX to export the manuscript's picture.
+\RequirePackage{fix-cm}
+\PassOptionsToPackage{cmex10}{amsmath}
+\documentclass{article}
+\usepackage{times,amsmath,tikz}
+\usetikzlibrary{positioning,fit,matrix,calc,backgrounds,arrows.meta}
+\newsavebox{\architecture}
+\begin{document}
+\sbox{\architecture}{\input{three_stage_architecture.tex}}
+\pdfpagewidth=\dimexpr\wd\architecture+4pt\relax
+\pdfpageheight=\dimexpr\ht\architecture+\dp\architecture+4pt\relax
+\pdfhorigin=2pt
+\pdfvorigin=2pt
+\shipout\vbox{\hbox{\usebox{\architecture}}}
+\end{document}

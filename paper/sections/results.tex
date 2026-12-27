@@ -1,0 +1,74 @@
+\section{MACHINE LEARNING RESULTS}
+
+\subsection{Comparison of Modelling Approaches}
+
+Figure~\ref{fig:comparison} compares how different modelling and fusion strategies use predicted Valence under the same participant-independent protocol.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure_05_modelling_comparison.pdf}
+\caption{Balanced accuracy across matched method families. Bars extend from the 50\% majority-class reference. The shaded row identifies the selected fusion procedure.}
+\label{fig:comparison}
+\end{figure}
+
+The gains from predicted Valence were most evident in multimodal fusion and score-level ensembles, suggesting that its usefulness depended on how affective and sensor information were combined. Transformer and foundation models \cite{gorishniy2021,hollmann2025}, selective stacking and an expanded set of 124 sensor features offered no consistent advantage. Standardised Multimodal Fusion gave the highest observed Valence-enhanced BA on the development cohort, motivating its selection for the matched comparison. Its sensor-only arm serves as the baseline for that comparison. Joint pipeline optimisation remains the strongest historical sensor-only result (56.73\% BA).
+
+\subsection{Performance of the Proposed Architecture}
+
+Under matched selection, Standardised Multimodal Fusion achieved 58.75\% BA with predicted Valence (E02) and 55.89\% with sensors alone (E01). The observed gain was 2.85 percentage points (pp) before rounding, with a paired 95\% CI of $-4.15$ to $+9.60$ pp (permutation $p=0.438$). Accuracy, macro F1 and ROC AUC also increased (Table~\ref{tab:final}). The confusion matrices in Figure~\ref{fig:confusion} show where the errors shifted.
+
+\begin{table}[!htb]
+\centering
+\caption{Held-out standardised fusion results. E01 uses sensors, E02 adds predicted Valence (V), E03 adds self-reported Arousal (A), and E04 adds both. Values are percentages except ROC AUC.}
+\label{tab:final}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Metric & E01 & E02 (+V) & E03 (+A) & E04 (+V,+A) \\
+\midrule
+BA & 55.89 & 58.75 & 56.20 & 57.75 \\
+Accuracy & 60.16 & 61.98 & 56.77 & 58.59 \\
+Macro F1 & 54.35 & 56.71 & 53.06 & 54.67 \\
+Low recall & 47.00 & 52.00 & 55.00 & 56.00 \\
+High recall & 64.79 & 65.49 & 57.39 & 59.51 \\
+ROC AUC & 0.572 & 0.581 & 0.569 & 0.590 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figure_06_confusion.pdf}
+\caption{Held-out confusion matrices for sensors (E01) and sensors plus predicted Valence (E02). Cells show counts and row percentages on a shared 0--100\% scale.}
+\label{fig:confusion}
+\end{figure}
+
+The improvement was concentrated in the minority class. Low State Empathy recall rose from 47\% to 52\%, while High recall changed from 64.79\% to 65.49\%. Self-reported Arousal shifted the balance further towards Low recall, reaching 55\% in E03 and 56\% in E04 at the expense of High recall (BA 56.20\% and 57.75\%, respectively).
+
+E02 achieved the highest observed BA while relying entirely on sensor-derived information at inference. It selected stacking in 54 folds, early fusion in 32 and hybrid fusion in 10. The separate full-development refits selected early fusion and class-weighted RBF SVMs with 23 retained extrema. The E02 refit uses held-out Valence predictions for training and the full-development Valence stack for unseen participants.
+
+\subsection{Empathy Predictions Across Scenes}
+
+Figure~\ref{fig:scene_predictions} compares the prevalence of High State Empathy across scenes. Overall, 74.0\% of self-reports and 60.9\% of E02 predictions were High, a paired difference of $-13.0$ pp (95\% CI $-20.8$ to $-5.2$).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figure_07_high_empathy_by_scene.pdf}
+\caption{Percentage of scenes classified as High State Empathy by thresholded self-report and held-out E02 predictions. Each scene has 96 observations.}
+\label{fig:scene_predictions}
+\end{figure}
+
+E02 partly reproduced the scene pattern in self-report. Prevalence was highest during Happiness in both sources (92.71\% observed and 67.71\% predicted) and agreed most closely during Anxiousness (61.46\% and 60.42\%). The participant-clustered test identified differences between the scene profiles (joint Wald $\chi^2(3)=20.08$, Holm-adjusted $p=0.002$). Scene-specific BA was 50.00\% for Anger and Sadness and 70.57\% for Anxiousness. The seven Low observations during Happiness make its scene-level estimates sensitive to individual errors.
+
+\subsection{Predictive Modality Importance}
+
+To assess which sensor groups informed the classifier, we measured the mean BA reduction over 64 participant-block permutations per group (Figure~\ref{fig:importance}). The permutations preserved scene positions and held predicted Valence fixed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure_08_modality_importance.pdf}
+\caption{Mean held-out decrease in E02 balanced accuracy across 64 participant-block permutations of each sensor group. The Valence estimate was held fixed. Larger decreases indicate greater predictive sensitivity.}
+\label{fig:importance}
+\end{figure}
+
+The fitted classifiers were most sensitive to disruptions in facial activation and breathing (mean BA decreases of 6.75 and 3.80 pp), followed by facial expression (3.10 pp), facial EMG (2.31 pp) and HRV (1.96 pp). Peak facial activation (6.19 pp) and minimum breathing rate (3.83 pp) were the most informative individual features, highlighting the contribution of expressive and respiratory responses. Permuting predicted Valence alone reduced BA by 0.14 pp on average. This perturbation measures sensitivity of the fitted models, while the matched E01/E02 comparison also captures differences in model selection.

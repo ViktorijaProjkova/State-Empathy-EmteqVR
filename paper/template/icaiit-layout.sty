@@ -1,0 +1,60 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{template/icaiit-layout}[2026/12/24 ICAIIT internal review layout]
+% Layout adapted from the public ICAIIT template by Kirill Karpov (CC BY 4.0).
+% See the template provenance in the project README.
+\RequirePackage[a4paper,top=33mm,bottom=42mm,left=26mm,right=26mm,columnsep=8mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{times}
+\RequirePackage{microtype}
+\RequirePackage[font=small,labelfont=normalfont,labelsep=period,justification=justified,singlelinecheck=true]{caption}
+\captionsetup[figure]{aboveskip=6pt,belowskip=12pt}
+\captionsetup[table]{aboveskip=12pt,belowskip=6pt}
+\pagestyle{empty}
+\renewcommand{\refname}{REFERENCES}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{5mm}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{\abovedisplayskip}%
+  \setlength{\belowdisplayshortskip}{\belowdisplayskip}%
+}
+\setlength{\textfloatsep}{5pt plus 2pt minus 1pt}
+\setlength{\intextsep}{2pt plus 1pt minus 1pt}
+\setlength{\floatsep}{5pt plus 2pt minus 1pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.14}
+\renewcommand{\dbltopfraction}{.85}
+\makeatletter
+% Negative before-skips suppress indentation in the opening paragraph.
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-11pt plus -2pt minus -1pt}{5pt}{\normalfont\Large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-8pt plus -1pt minus -1pt}{4pt}{\normalfont\large\bfseries\raggedright}}
+\makeatother
+\newcommand{\affiliation}[1]{\def\paperaffiliation{#1}}
+\newcommand{\authoremail}[1]{\def\paperauthoremail{#1}}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\fontsize{15}{17}\selectfont\bfseries\@title\par}
+    \vspace{24pt}
+    {\fontsize{11}{13}\selectfont\@author\par}
+    \vspace{3pt}
+    {\fontsize{9}{11}\selectfont\itshape\paperaffiliation\par}
+    \vspace{3pt}
+    {\fontsize{9}{11}\selectfont\paperauthoremail\par}
+  \end{center}
+  \vspace{14pt}}
+\makeatother
+\newcommand{\paperblock}[2]{%
+  \par\noindent\hangindent=20mm\hangafter=1
+  \makebox[20mm][l]{\fontsize{9}{11}\selectfont\bfseries #1.}{\fontsize{9}{11}\selectfont #2\par}\vspace{8pt}}

@@ -1,0 +1,15 @@
+\section{INTRODUCTION}
+
+Affective state empathy is an emotional response to another person's experience in a specific encounter. It varies across situations, whereas dispositional empathy reflects more stable individual tendencies \cite{shen2010,davis1983}. Immersive virtual reality (VR) lets researchers present a common set of emotional scenes and collect self-reports after each exposure \cite{protocol2024,herrera2018}. Wearable sensors record facial and autonomic responses that can be used to estimate self-reported state empathy \cite{picard1997,kizhevska2025}.
+
+Similar physiological responses can accompany different subjective experiences, making state empathy difficult to infer from sensors alone. A model trained to estimate emotional valence, the pleasantness or unpleasantness of an experience, provides an intermediate affective representation. We ask whether this representation improves state empathy recognition for previously unseen participants.
+
+We extend a two-stage valence model with a third stage that combines its binary prediction with the original sensor features. We compare the resulting architecture with a matched sensor-only baseline under nested leave-one-participant-out validation. We also examine how self-reported empathy varies across scenes and video versions, how it relates to affect and physiological responses, and how closely the predicted scene profiles follow self-report.
+
+\section{RELATED WORK}
+
+Shen's State Empathy Scale distinguishes affective, cognitive and associative dimensions of empathy \cite{shen2010}. Affective state empathy can involve sharing another person's pleasant or unpleasant feelings. Valence and arousal describe pleasantness and activation, respectively \cite{russell1980}. In VR, measured empathy depends on the stimulus and the outcome definition \cite{protocol2024,herrera2018,martingano2021}.
+
+Electromyographic activity in the corrugator and zygomaticus muscles has been associated with valence \cite{larsen2003}. Cardiovascular, respiratory and facial signals offer complementary information for trial-level affect recognition \cite{amigos2021}. Kizhevska and colleagues used wearable recordings from the same VR study to estimate empathy and related states \cite{kizhevska2025} and subsequently combined participant clustering with predictive models \cite{kizhevska2026}. Kizhevska's doctoral dissertation examined how individual differences in physiological responses affect these estimates \cite{kizhevskaThesis}.
+
+Multimodal systems can combine sensor features or integrate predictions from separate models \cite{baltrusaitis2019}. Stacked generalisation trains the second-level model on out-of-fold predictions \cite{wolpert1992}. Projkova and colleagues used this approach and reported 70.5\% balanced accuracy for participant-independent valence classification with EmteqPRO features \cite{projkova2026}. The present study reuses their two valence stages and adds a separate stage for state empathy recognition.

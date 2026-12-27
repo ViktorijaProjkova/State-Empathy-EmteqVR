@@ -1,0 +1,57 @@
+\section{PROPOSED THREE-STAGE ARCHITECTURE}
+
+The proposed architecture brings two pathways together in the new State Empathy stage (Figure~\ref{fig:architecture}). One carries the original multimodal sensor features and the other provides an affective representation from the existing Valence model.
+
+\twocolumn[{%
+\begingroup
+\centering
+\captionsetup{hypcap=false}
+\input{figures/three_stage_architecture}
+\captionof{figure}{The reused stages estimate and fuse modality-specific Valence probabilities. The proposed third stage combines the binary Valence prediction with the original sensor features.}
+\label{fig:architecture}
+\endgroup
+}]
+
+\subsection{Stage I: Modality-Specific Valence Learning}
+
+Let $\boldsymbol{x}_m$ denote scene features for modality $m$: facial activation, facial EMG, facial expression, breathing and heart rate variability (HRV). The joint vector is $\boldsymbol{x}=[\boldsymbol{x}_1,\ldots,\boldsymbol{x}_5]$. Five independent Extra Trees classifiers estimate the probability of higher numeric Valence:
+\begin{equation}
+p_m^{(V)}=f_m(\boldsymbol{x}_m),\qquad m=1,\ldots,5.
+\end{equation}
+Each uses class weights, 300 trees and at least two samples per leaf. Valence inputs are extrema, ranges and midranges, with training-only median imputation, constant-feature removal and scaling \cite{projkova2026}. Stage III also evaluates extrema alone.
+
+\subsection{Stage II: Valence Probability Fusion}
+
+A class-weighted logistic regression meta-classifier learns to combine the five scaled out-of-fold probabilities into a binary prediction:
+\begin{equation}
+\hat{v}=g(p_1^{(V)},\ldots,p_5^{(V)})\in\{0,1\}.
+\end{equation}
+Code 0 denotes lower numeric ratings ($\leq1$) and code 1 higher numeric ratings ($\geq3$). Higher ratings indicate less pleasant experiences. The frozen export achieved 70.20\% balanced accuracy on 302 historical binary observations. Valence was previously the final prediction \cite{projkova2026}. Here, it is an intermediate feature for all 384 empathy observations, including 82 neutral scenes excluded from binary training.
+
+\subsection{Stage III: State Empathy Recognition}
+
+Stage III is the principal contribution of the proposed architecture. It combines the original sensor features with predicted Valence to recognise Low and High State Empathy. To assess the added value of this intermediate representation, we compare a sensor-only baseline (E01) and a Valence-enhanced model (E02) within the same model-selection framework:
+\begin{equation}
+\begin{aligned}
+\mathrm{E01}:&\quad \hat{y}=h_1(\boldsymbol{x}),\\
+\mathrm{E02}:&\quad \hat{y}=h_2(\boldsymbol{x},\hat{v}).
+\end{aligned}
+\end{equation}
+Both arms evaluate three ways of combining the sensor modalities. Early fusion operates directly on selected features. Modality-specific stacking represents each sensor group by the out-of-fold scores of a dedicated State Empathy classifier, and hybrid fusion combines the feature and score representations. In stacking and hybrid fusion, the modality scores $s_m$ are oriented towards High State Empathy and placed on a common scale:
+\begin{equation}
+z_m=\frac{s_m-\mu_{m,\mathcal{T}}}{\sigma_{m,\mathcal{T}}}.
+\label{eq:standardisation}
+\end{equation}
+The transformation uses the mean and standard deviation of scores from the producing model's training rows $\mathcal{T}$, with negligible-variance scores mapped to zero. It makes SVM margins, logistic logits and tree probabilities comparable in scale. A logistic regression or radial basis function support vector machine (RBF SVM) then classifies the selected representation, augmented by $\hat v$ in E02.
+
+\subsection{Participant-Independent Evaluation}
+
+Nested leave-one-participant-out (LOPO) validation holds out all four scenes from one participant in each outer fold. Five grouped inner folds compare 42 configurations per arm, jointly tuning hyperparameters and thresholds (probability cutoffs or training-derived SVM margin quantiles). Preprocessing, feature selection and balancing are training-only. Participant-level cross-fitting supplies Valence and stacking predictions. Valence producers also exclude the enclosing held-out participants.
+
+Balanced accuracy (BA) gives both class recalls equal weight, with High State Empathy as the positive class:
+\begin{equation}
+\mathrm{BA}=\tfrac12\left(\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}+
+                         \frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}}\right).
+\label{eq:ba}
+\end{equation}
+We pool the outer predictions and compare BA using 5,000 participant-bootstrap draws and a two-sided paired permutation test (50,000 draws, seed 42). Resampling and arm swaps preserve each participant's four-scene block.

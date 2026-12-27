@@ -1,0 +1,54 @@
+\RequirePackage{fix-cm}
+\PassOptionsToPackage{cmex10}{amsmath}
+\documentclass[a4paper,10pt,twoside]{article}
+\usepackage{template/icaiit-layout}
+\usepackage{graphicx,booktabs,tabularx,amsmath,flafter}
+\usepackage{cite,float,multicol,tikz}
+\usetikzlibrary{positioning,fit,matrix,calc,backgrounds,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\title{A Three-Stage Multimodal Architecture Integrating Valence Prediction for State Empathy Recognition in Virtual Reality}
+\author{Viktorija Projkova\textsuperscript{1,2}, Martina Miskova\textsuperscript{1},
+Teodora Domazetovic\textsuperscript{1}, Kristina Kitrozoska\textsuperscript{1},\\
+Hristijan Gjoreski\textsuperscript{1,2} and Emilija Kizevska\textsuperscript{1}}
+\affiliation{\textsuperscript{1}Faculty of Electrical Engineering and Information Technologies,
+Ss. Cyril and Methodius University in Skopje,\\Rugjer Boshkovikj 18, 1000 Skopje, North Macedonia\\
+\textsuperscript{2}Emteq Labs, Sussex Innovation Centre, Science Park Square, Brighton BN1 9SB, United Kingdom}
+\authoremail{\href{mailto:projkova.viktorija@gmail.com}{projkova.viktorija@gmail.com},
+\href{mailto:martinamiskova15@gmail.com}{martinamiskova15@gmail.com},
+\href{mailto:tdomazetovic13@gmail.com}{tdomazetovic13@gmail.com},
+\href{mailto:kristinakitroz@gmail.com}{kristinakitroz@gmail.com},
+\href{mailto:hristijang@feit.ukim.edu.mk}{hristijang@feit.ukim.edu.mk},
+\href{mailto:ekizevska@feit.ukim.edu.mk}{ekizevska@feit.ukim.edu.mk}}
+\hypersetup{pdftitle={A Three-Stage Multimodal Architecture Integrating Valence Prediction for State Empathy Recognition in Virtual Reality},
+pdfauthor={Viktorija Projkova, Martina Miskova, Teodora Domazetovic, Kristina Kitrozoska, Hristijan Gjoreski, Emilija Kizevska}}
+
+% Register the IEEEtran BibTeX control as an auxiliary directive.
+\makeatletter
+\AtBeginDocument{\immediate\write\@auxout{\string\citation{ieeeReferenceFormat}}}
+\makeatother
+\begin{document}
+\twocolumn[{
+\maketitle
+\paperblock{Keywords}{State Empathy, Virtual Reality, Affective Computing, Valence Prediction, Three-Stage Multimodal Architecture, Wearable Sensors.}
+\paperblock{Abstract}{Wearable sensors capture facial and physiological responses during virtual reality (VR), offering a way to estimate affective state empathy. We propose a three-stage architecture that first estimates valence separately for five sensor modalities, then fuses their probabilities into a binary prediction. The new third stage combines this prediction with the original sensor features to classify low and high state empathy. We compared matched sensor-only and valence-enhanced models on 384 observations from 96 participants across four emotional scenes using nested leave-one-participant-out validation. Balanced accuracy rose from 55.89\% to 58.75\%, an observed gain of 2.85 percentage points calculated before rounding (paired 95\% CI $-4.15$ to $+9.60$ percentage points). Facial activation and breathing were the most informative sensor groups in held-out permutation tests. Self-reported empathy was highest during Happiness and lowest at neutral valence. Higher within-participant arousal was associated with higher empathy. Mean empathy showed no statistically significant overall difference across the five video versions.}
+\vspace{1.05em}
+}]
+\input{sections/introduction}
+\input{sections/study}
+\input{sections/associations}
+\input{sections/architecture}
+\input{sections/results}
+\input{sections/discussion}
+{\finalhyphendemerits=1000000
+\input{sections/conclusion}
+\par}
+\bibliographystyle{IEEEtran}
+{\small
+% Permit slightly tighter interword spacing in the justified bibliography.
+\spaceskip=\fontdimen2\font plus \fontdimen3\font minus 1.2\fontdimen4\font
+\interlinepenalty=10000
+\urlstyle{same}
+\bibliography{references}}
+\end{multicols}
+\end{document}

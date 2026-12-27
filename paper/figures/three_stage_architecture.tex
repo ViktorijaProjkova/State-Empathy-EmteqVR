@@ -1,0 +1,75 @@
+% Reusable TikZ picture. Requires positioning, fit, matrix, calc,
+% backgrounds and arrows.meta. Coordinates and node widths are in mm.
+\begingroup
+\definecolor{valenceblue}{HTML}{345F87}
+\definecolor{empathyteal}{HTML}{226B70}
+\definecolor{diagramink}{HTML}{374151}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\fontsize{8.5}{10}\selectfont,
+  flow/.style={-{Latex[length=1.6mm,width=1.25mm]},draw=diagramink,line width=.52pt},
+  branch/.style={draw=diagramink,line width=.52pt},
+  direct/.style={draw=empathyteal,line width=.75pt},
+  heading/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+  rowbox/.style={fill=white,rounded corners=1pt,inner sep=2pt,
+    align=center,minimum height=4.7mm,text height=1.75ex,text depth=.45ex},
+  model/.style={rowbox,draw=valenceblue!76,minimum width=21mm},
+  source/.style={rowbox,draw=diagramink!50,minimum width=27mm},
+  combined/.style={draw=valenceblue,fill=white,rounded corners=1pt,inner sep=3pt,align=center},
+  proposed/.style={draw=empathyteal,fill=white,rounded corners=1pt,inner sep=3pt,align=center},
+  group/.style={inner xsep=1.5mm,inner ysep=1.5mm,rounded corners=1.4pt}
+]
+\matrix (inputs) [matrix of nodes, nodes={source,anchor=center},
+                  row sep=1.6mm,inner sep=0pt] at (14.5,14) {
+  Facial activation~$\boldsymbol{x}_1$ \\
+  Facial EMG~$\boldsymbol{x}_2$ \\
+  Facial expression~$\boldsymbol{x}_3$ \\
+  Breathing~$\boldsymbol{x}_4$ \\
+  HRV~$\boldsymbol{x}_5$ \\
+};
+\matrix (trees) [matrix of nodes, nodes={model,anchor=center},
+                 row sep=1.6mm,inner sep=0pt] at (45,14) {
+  Extra Trees \\
+  Extra Trees \\
+  Extra Trees \\
+  Extra Trees \\
+  Extra Trees \\
+};
+\node[combined,text width=22mm] (meta) at (86,14)
+  {Logistic\\regression\\Meta-classifier};
+\node[proposed,text width=34mm,minimum height=17mm] (fusion) at (133.5,14)
+  {Standardised\\multimodal fusion\\[2pt]
+   Early, stacking or hybrid\\
+   \textit{Scale scores for stacking}};
+\node[proposed,text width=34mm] (result) at (133.5,-1.9)
+  {Low / High State Empathy};
+
+\node[heading,text=diagramink] at (14.5,33.4) {Sensor features};
+\node[heading,text=valenceblue] (s1) at (45,33.4) {Stage I};
+\node[heading,text=valenceblue] (s2) at (86,33.4) {Stage II};
+\node[heading,text=empathyteal] (s3) at (133.5,33.4) {Stage III};
+\node[heading,text=valenceblue] at (67,40.1) {Reused Valence model};
+\node[heading,text=empathyteal] at (133.5,40.1) {Proposed Empathy stage};
+
+\begin{scope}[on background layer]
+  \node[group,fill=valenceblue!7,fit=(trees)(meta)(s1)(s2)] {};
+  \node[group,fill=empathyteal!8,fit=(fusion)(result)(s3)] {};
+\end{scope}
+
+\foreach \i in {1,...,5}{
+  \coordinate (tap\i) at (31,0 |- inputs-\i-1.east);
+  \coordinate (vbus\i) at (69,0 |- trees-\i-1.east);
+  \draw[flow] (inputs-\i-1.east) -- (trees-\i-1.west);
+  \draw[branch] (trees-\i-1.east) -- node[above=1pt,pos=.53] {$p_{\i}^{(V)}$} (vbus\i);
+}
+\draw[direct] (tap1) -- (31,-7);
+\foreach \i in {1,...,5}{\fill[empathyteal] (tap\i) circle[radius=.43mm];}
+\draw[branch] (vbus1) -- (vbus5);
+\draw[flow] (vbus3) -- (meta.west);
+\draw[flow] (meta.east) -- node[above] {$\hat v$} (fusion.west);
+\draw[flow] (fusion.south) -- (result.north);
+\coordinate (sensorentry) at ([yshift=-4.1mm]fusion.west);
+\draw[flow,direct] (31,-7) -- node[below,pos=.47]
+  {Direct sensor representation $\boldsymbol{x}$} (110,-7) |- (sensorentry);
+\end{tikzpicture}
+\endgroup

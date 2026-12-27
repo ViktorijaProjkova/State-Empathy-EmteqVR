@@ -1,0 +1,40 @@
+\section{STUDY AND DATASET}
+
+\subsection{Participants and protocol}
+Of 105 enrolled participants, 96 contributed all four emotional scenes (384 observations). Seven lacked reliable timing and two lacked usable core sensor data for a scene \cite{projkova2026}. The VR protocol included calibration, a forest baseline, a roller-coaster arousal control and post-scene ratings \cite{protocol2024,kizhevska2025}. The analysed scenes were Anger, Sadness, Happiness and Anxiousness, in the confirmed dataset order \cite{projkova2026}. Five video versions differed in narrative or casting. Recordings are available via IEEE DataPort \cite{empathyData2025}. The University of Maribor Faculty of Arts Research Ethics Committee approved the protocol (038--11-146/2023/13FFUM) \cite{protocol2024}.
+
+\subsection{Sensing and scene features}
+An EmteqPRO system on a Pico Neo 3 Pro Eye headset recorded facial EMG, photoplethysmography (PPG) and inertial measurement unit (IMU) signals. The five feature groups in Table~\ref{tab:sensors} exclude device-generated affect and quality scores \cite{projkova2026}.
+
+\begin{table}[!htb]
+\centering
+\caption{Sensor feature groups and original scene summaries. Each variable contributes a minimum and a maximum.}
+\label{tab:sensors}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Group & Exported variables & Features \\
+\midrule
+Facial activation & Overall activation & 2 \\
+Facial EMG & Weighted amplitude over four facial muscle groups & 8 \\
+Expression & Overall expression, neutral, smile, eyebrow raise, frown & 10 \\
+Breathing & Breathing rate and motion intensity & 4 \\
+HRV & Mean heart rate, RR, SDNN, SDSD, RMSSD and motion intensity & 12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The original extraction divided each session into six equal segments and retained the four empathy windows \cite{projkova2026}. The last sensor timestamp substituted for a missing video end. Up to 40~s were trimmed at each edge, reduced symmetrically to preserve 30~s where possible. The 36 extrema summarise 18 variables. The HRV group includes beat intervals (RR), the standard deviation of normal-to-normal intervals (SDNN) and the standard deviation of successive differences (SDSD). The breathing and HRV groups use motion intensity from different streams. Valid streams encoded absent expressions as zero. The Valence model adds ranges and midranges to produce 72 features before filtering.
+
+\subsection{Questionnaires and empathy target}
+State Empathy is the mean of three affective items from Shen's scale (0--4), rounded to one decimal \cite{shen2010,protocol2024}. Statistical analyses use the original score $s$. The recognition target $y$ uses the scale midpoint:
+\begin{equation}
+y=\begin{cases}
+0 & s<2.0\quad\text{(Low)},\\
+1 & s\geq2.0\quad\text{(High)}.
+\end{cases}
+\label{eq:target}
+\end{equation}
+The resulting cohort contains 100 Low and 284 High observations.
+
+Self-reported Valence runs from 0 (most pleasant) through 2 (neutral) to 4 (most unpleasant). Arousal runs from 0 (lower activation) to 4 (higher activation) \cite{projkova2026}. Valid-scale Valence analyses omit one rating of 9. The scene remains in the State Empathy dataset and has its original higher-class coding in the historical Valence benchmark.
